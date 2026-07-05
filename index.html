@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဂျပန်အေဂျင်စီ - သင့်အိပ်မက်များ အကောင်အထည်ဖော်ရာ</title>
+    
+    <!-- Tailwind CSS ထည့်သွင်းခြင်း -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icon များ ထည့်သွင်းခြင်း -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts (Burmese) -->
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#E30011', // Japan Flag Red
+                            dark: '#1a202c',
+                            light: '#f7fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Padauk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* အပိုဆောင်း CSS များ */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navigation Bar (အပေါ်ဘား) -->
+    <nav class="fixed w-full z-50 glass-effect shadow-md transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-red rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-torii-gate text-white text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">F<span class="text-brand-red">Ja</span></span>
+                </div>
+
+                <!-- Desktop Menu (ကွန်ပျူတာအတွက်) -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-700 hover:text-brand-red font-medium transition duration-300">ပင်မစာမျက်နှာ</a>
+                    <a href="#services" class="text-gray-700 hover:text-brand-red font-medium transition duration-300">ဝန်ဆောင်မှုများ</a>
+                    <a href="#programs" class="text-gray-700 hover:text-brand-red font-medium transition duration-300">အစီအစဉ်များ</a>
+                    <a href="#about" class="text-gray-700 hover:text-brand-red font-medium transition duration-300">ကျွန်ုပ်တို့အကြောင်း</a>
+                    <a href="#contact" class="bg-brand-red text-white px-6 py-2 rounded-full hover:bg-red-700 transition duration-300 shadow-md">ဆက်သွယ်ရန်</a>
+                </div>
+
+                <!-- Mobile Menu Button (မိုဘိုင်းခလုတ်) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-brand-red focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel (မိုဘိုင်းမီနူး) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-brand-red rounded-md mobile-link">ပင်မစာမျက်နှာ</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-brand-red rounded-md mobile-link">ဝန်ဆောင်မှုများ</a>
+                <a href="#programs" class="block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-brand-red rounded-md mobile-link">အစီအစဉ်များ</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-brand-red rounded-md mobile-link">ကျွန်ုပ်တို့အကြောင်း</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium bg-brand-red text-white text-center rounded-md hover:bg-red-700 mobile-link mt-4">ဆက်သွယ်ရန်</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (ပင်မမျက်နှာပြင်) -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center pt-20">
+        <div class="text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                ဂျပန်နိုင်ငံသို့ သွားရောက်ရန် <br> <span class="text-brand-red">သင့်အိပ်မက်များကို</span> အကောင်အထည်ဖော်ပါ
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                ပညာသင်ကြားရေး၊ အလုပ်အကိုင်ရှာဖွေရေးနှင့် ဗီဇာကိစ္စရပ်များအတွက် ယုံကြည်စိတ်ချရသော ဝန်ဆောင်မှုများကို ကျွန်ုပ်တို့မှ တာဝန်ယူဆောင်ရွက်ပေးပါသည်။
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#programs" class="bg-brand-red text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition duration-300 shadow-lg transform hover:-translate-y-1">
+                    စတင်လေ့လာရန်
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white hover:text-brand-dark transition duration-300 shadow-lg transform hover:-translate-y-1">
+                    ဆွေးနွေးတိုင်ပင်ရန်
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (ဝန်ဆောင်မှုများ) -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ</h2>
+                <div class="w-24 h-1 bg-brand-red mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">သင့်လိုအပ်ချက်များနှင့် ကိုက်ညီသော ပြီးပြည့်စုံသည့် ဝန်ဆောင်မှုများကို တစ်နေရာတည်းတွင် ရရှိနိုင်ပါသည်။</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">ကျောင်းအပ်နှံရေး</h3>
+                    <p class="text-gray-600">ဂျပန်ဘာသာစကားကျောင်းများ၊ တက္ကသိုလ်များနှင့် သက်မွေးဝမ်းကျောင်းကျောင်းများသို့ ချိတ်ဆက်ပေးခြင်း။</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">အလုပ်အကိုင်ရှာဖွေရေး</h3>
+                    <p class="text-gray-600">SSW, Engineer နှင့် အခြားသော အလုပ်အကိုင် အခွင့်အလမ်းများကို ယုံကြည်စိတ်ချစွာ ချိတ်ဆက်ပေးခြင်း။</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-passport text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">ဗီဇာဝန်ဆောင်မှု</h3>
+                    <p class="text-gray-600">ကျောင်းသားဗီဇာ၊ အလုပ်ဗီဇာနှင့် အလည်အပတ်ဗီဇာ လျှောက်ထားခြင်း ကိစ္စရပ်များကို ကူညီဆောင်ရွက်ပေးခြင်း။</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-language text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">ဂျပန်စာသင်တန်း</h3>
+                    <p class="text-gray-600">အခြေခံမှစ၍ N5, N4, N3 အထိ ကျွမ်းကျင်ဆရာ၊ ဆရာမများမှ စနစ်တကျ သင်ကြားပေးခြင်း။</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs/Jobs Section (အစီအစဉ်များ) -->
+    <section id="programs" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">နောက်ဆုံးရ အခွင့်အလမ်းများ</h2>
+                    <div class="w-24 h-1 bg-brand-red rounded"></div>
+                </div>
+                <a href="#" class="text-brand-red font-medium hover:underline mt-4 md:mt-0 flex items-center">
+                    အားလုံးကြည့်ရှုရန် <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Program Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=2092&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            ကျောင်းသားဗီဇာ
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">တိုကျို နိုင်ငံတကာ ဘာသာစကားကျောင်း</h3>
+                        <div class="flex items-center text-gray-500 mb-4 text-sm">
+                            <i class="fa-solid fa-location-dot mr-2"></i> တိုကျိုမြို့, ဂျပန်
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-2">လာမည့် ဧပြီလ ကျောင်းဝင်ခွင့်အတွက် လျှောက်လွှာများ စတင်လက်ခံနေပြီဖြစ်ပါသည်။ N5 အောင်မြင်ပြီးသူများ လျှောက်ထားနိုင်ပါသည်။</p>
+                        <button class="w-full bg-gray-100 text-gray-800 font-medium py-2 rounded hover:bg-brand-red hover:text-white transition duration-300">
+                            အသေးစိတ်ကြည့်ရန်
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Program Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            SSW အလုပ်
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">စားသောက်ကုန် ထုတ်လုပ်ရေး လုပ်ငန်း</h3>
+                        <div class="flex items-center text-gray-500 mb-4 text-sm">
+                            <i class="fa-solid fa-location-dot mr-2"></i> အိုဆာကာမြို့, ဂျပန်
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-2">SSW စာမေးပွဲ အောင်မြင်ပြီးသူများအတွက် အခြေခံလစာ ယန်း ၂ သိန်းဖြင့် အလုပ်ခေါ်ယူနေပါသည်။ နေထိုင်စရိတ် အခမဲ့။</p>
+                        <button class="w-full bg-gray-100 text-gray-800 font-medium py-2 rounded hover:bg-brand-red hover:text-white transition duration-300">
+                            အသေးစိတ်ကြည့်ရန်
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Program Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative h-48">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1994&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            အင်ဂျင်နီယာ
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">IT Software Developer</h3>
+                        <div class="flex items-center text-gray-500 mb-4 text-sm">
+                            <i class="fa-solid fa-location-dot mr-2"></i> ဖူကူအိုကာမြို့, ဂျပန်
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-2">IT ဘွဲ့ရရှိထားပြီး ဂျပန်စာ N3 အဆင့်ရှိသူများ လျှောက်ထားနိုင်ပါသည်။ အတွေ့အကြုံရှိပါက ဦးစားပေးမည်။</p>
+                        <button class="w-full bg-gray-100 text-gray-800 font-medium py-2 rounded hover:bg-brand-red hover:text-white transition duration-300">
+                            အသေးစိတ်ကြည့်ရန်
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / About Section (ကျွန်ုပ်တို့အကြောင်း အကျဉ်း) -->
+    <section id="about" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <i class="fa-brands fa-pagelines text-9xl absolute -top-10 -left-10"></i>
+            <i class="fa-solid fa-sun text-9xl absolute bottom-10 right-10"></i>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">ယုံကြည်စိတ်ချရသော <span class="text-brand-red">အေဂျင်စီ</span></h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        ကျွန်ုပ်တို့ Sakura Agency သည် ဂျပန်နိုင်ငံသို့ ပညာသင်ကြားရန်နှင့် အလုပ်လုပ်ကိုင်ရန် သွားရောက်လိုသူများအတွက် လိုအပ်သော ဝန်ဆောင်မှုများကို အကောင်းဆုံးနှင့် အမြန်ဆန်ဆုံး ဆောင်ရွက်ပေးလျက်ရှိပါသည်။ နှစ်ပေါင်းများစွာ အတွေ့အကြုံရှိသော ဝန်ထမ်းများမှ ကူညီဆောင်ရွက်ပေးပါသည်။
+                    </p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-brand-red mr-3"></i> တရားဝင် မှတ်ပုံတင်ထားသော အေဂျင်စီ</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-brand-red mr-3"></i> ဂျပန်ရှိ ကျောင်း/ကုမ္ပဏီများနှင့် တိုက်ရိုက်ချိတ်ဆက်မှု</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-brand-red mr-3"></i> ဈေးနှုန်းမှန်ကန်မှုနှင့် ပွင့်လင်းမြင်သာမှု</li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-6 text-center">
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <div class="text-4xl font-bold text-brand-red mb-2">5+</div>
+                        <div class="text-gray-400">လုပ်သက်နှစ်</div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <div class="text-4xl font-bold text-brand-red mb-2">1,200+</div>
+                        <div class="text-gray-400">အောင်မြင်စွာ စေလွှတ်နိုင်ခဲ့သူ</div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <div class="text-4xl font-bold text-brand-red mb-2">50+</div>
+                        <div class="text-gray-400">မိတ်ဖက် ကျောင်းများ</div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <div class="text-4xl font-bold text-brand-red mb-2">100+</div>
+                        <div class="text-gray-400">မိတ်ဖက် ကုမ္ပဏီများ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (ဆက်သွယ်ရန်) -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ဆက်သွယ်ရန်</h2>
+                <div class="w-24 h-1 bg-brand-red mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">သိရှိလိုသည်များကို အောက်ပါ Form မှတစ်ဆင့် သော်လည်းကောင်း၊ ဖုန်းဖြင့်သော်လည်းကောင်း ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="bg-gray-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">ဆက်သွယ်ရန် အချက်အလက်များ</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-brand-red flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="ml-4 pt-1">
+                                <h4 class="font-bold text-gray-900">ရုံးခန်းလိပ်စာ</h4>
+                                <p class="text-gray-600 mt-1">အမှတ် (၁၂၃)၊ ဗိုလ်ချုပ်လမ်း၊ ရန်ကုန်မြို့။</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-brand-red flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="ml-4 pt-1">
+                                <h4 class="font-bold text-gray-900">ဖုန်းနံပါတ်</h4>
+                                <p class="text-gray-600 mt-1">+95 9 123 456 789<br>+95 9 987 654 321</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center text-brand-red flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="ml-4 pt-1">
+                                <h4 class="font-bold text-gray-900">အီးမေးလ်</h4>
+                                <p class="text-gray-600 mt-1">info@sakuraagency.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-gray-200">
+                        <h4 class="font-bold text-gray-900 mb-4">Social Media များ</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:opacity-80 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:opacity-80 transition"><i class="fa-brands fa-viber"></i></a>
+                            <a href="#" class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center hover:opacity-80 transition"><i class="fa-brands fa-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">နာမည်</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition" placeholder="သင့်နာမည် ထည့်ပါ">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ဖုန်းနံပါတ်</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition" placeholder="၀၉---------">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">စိတ်ဝင်စားသော အစီအစဉ်</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition">
+                                <option>ကျောင်းသားဗီဇာ</option>
+                                <option>SSW အလုပ်ဗီဇာ</option>
+                                <option>အင်ဂျင်နီယာဗီဇာ</option>
+                                <option>ဂျပန်စာသင်တန်း</option>
+                                <option>အခြား</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">မေးမြန်းလိုသော အကြောင်းအရာ</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition" placeholder="အသေးစိတ် ရေးသားရန်..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-red text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300 shadow-md">
+                            မက်ဆေ့ချ်ပို့မည်
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t-4 border-brand-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-brand-red rounded-full flex items-center justify-center mr-2">
+                            <i class="fa-solid fa-torii-gate text-white text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-white">Sakura<span class="text-brand-red">Agency</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        သင့်ရဲ့ ဂျပန်အိပ်မက်တွေကို လက်တွေ့အကောင်အထည်ဖော်ဖို့ ကျွန်ုပ်တို့က ကူညီပေးပါရစေ။
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">အမြန်လင့်ခ်များ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-brand-red transition">ပင်မစာမျက်နှာ</a></li>
+                        <li><a href="#services" class="hover:text-brand-red transition">ဝန်ဆောင်မှုများ</a></li>
+                        <li><a href="#programs" class="hover:text-brand-red transition">အလုပ်နှင့်ကျောင်းများ</a></li>
+                        <li><a href="#about" class="hover:text-brand-red transition">ကျွန်ုပ်တို့အကြောင်း</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">အလုပ်ချိန်</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>တနင်္လာ - သောကြာ: <br> မနက် ၉:၀၀ မှ ညနေ ၅:၀၀ အထိ</li>
+                        <li>စနေ - တနင်္ဂနွေ: <br> ပိတ်ရက်</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2026 Sakura Japan Agency. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal (စာပို့အောင်မြင်ကြောင်းပြရန်) -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-sm w-full mx-4 text-center transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">အောင်မြင်ပါသည်!</h3>
+            <p class="text-gray-600 mb-6">သင့်ရဲ့ မက်ဆေ့ချ်ကို လက်ခံရရှိပါသည်။ မကြာမီ ပြန်လည်ဆက်သွယ်ပေးပါမည်။</p>
+            <button onclick="closeModal()" class="w-full bg-brand-red text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 transition">
+                ပိတ်မည်
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript လော့ဂျစ်များ -->
+    <script>
+        // မိုဘိုင်းမီနူး အဖွင့်/အပိတ် လုပ်ဆောင်ချက်
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const navbar = document.getElementById('navbar');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // မိုဘိုင်းမီနူး လင့်ခ်နှိပ်ရင် မီနူးပြန်ပိတ်ရန်
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Scroll ဆွဲတဲ့အခါ Navbar ဒီဇိုင်းပြောင်းရန်
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-0', 'shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.9)';
+            }
+        });
+
+        // Form Submit လုပ်ဆောင်ချက် (UI ပြသရန်အတွက်သာ)
+        const contactForm = document.getElementById('contactForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // တကယ် Form မပို့ဘဲ တားထားသည်
+            
+            // Modal ပြမည်
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 50);
+            
+            // Form ပြန်ဖျက်မည်
+            contactForm.reset();
+        });
+
+        // Modal ပိတ်ရန် Function
+        function closeModal() {
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
+
+
